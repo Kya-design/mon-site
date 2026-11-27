@@ -1,3 +1,4 @@
+
 /* =========================
    1. BASE
 ========================= */
@@ -134,13 +135,6 @@ body.page-accueil {
     transition: transform 0.4s ease;
 }
 
-/* Effet de zoom */
-
-.projet:hover img,
-.projet-principal:hover img {
-    transform: scale(1.06);
-}
-
 /* Texte au survol */
 
 .texte-survol {
@@ -164,12 +158,21 @@ body.page-accueil {
     transition: opacity 0.4s ease;
 }
 
-/* Apparition du texte */
+/* Effets de survol uniquement sur ordinateur */
 
-.projet:hover .texte-survol,
-.projet-principal:hover .texte-survol {
-    opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+
+    .projet:hover img,
+    .projet-principal:hover img {
+        transform: scale(1.06);
+    }
+
+    .projet:hover .texte-survol,
+    .projet-principal:hover .texte-survol {
+        opacity: 1;
+    }
 }
+
 
 /* =========================
    5. AUTRES SECTIONS
@@ -182,8 +185,11 @@ body.page-accueil main section:not(.projets) {
 }
 
 
+/* =========================
+   6. FOOTER FIXE
+========================= */
 
-/* FOOTER AVEC BORDURE ONDULÉE */
+/* Footer avec bordure ondulée */
 
 .footer-fixe {
     position: fixed;
@@ -252,28 +258,6 @@ body.page-accueil main section:not(.projets) {
     color: #D52B68;
 }
 
-/* Version mobile */
-
-@media screen and (max-width: 650px) {
-    .footer-fixe {
-        height: 105px;
-        padding: 25px 12px 10px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        justify-items: center;
-        gap: 5px;
-    }
-
-    .footer-identite {
-        display: none;
-    }
-
-    .footer-fixe a,
-    .footer-ville {
-        font-size: 11px;
-        text-align: center;
-    }
-}
 
 /* =========================
    7. TABLETTE
@@ -303,6 +287,29 @@ body.page-accueil main section:not(.projets) {
 /* =========================
    8. MOBILE
 ========================= */
+
+@media screen and (max-width: 650px) {
+
+    .footer-fixe {
+        height: 105px;
+        padding: 25px 12px 10px;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+        gap: 5px;
+    }
+
+    .footer-identite {
+        display: none;
+    }
+
+    .footer-fixe a,
+    .footer-ville {
+        font-size: 11px;
+        text-align: center;
+    }
+}
 
 @media screen and (max-width: 600px) {
 
@@ -341,6 +348,23 @@ body.page-accueil main section:not(.projets) {
         font-size: 15px;
         padding: 8px;
     }
+}
 
-    
+
+/* =========================
+   9. DÉSACTIVATION DU SURVOL
+   SUR LES ÉCRANS TACTILES
+========================= */
+
+@media (hover: none), (pointer: coarse) {
+
+    .projet img,
+    .projet-principal img {
+        transform: none;
+    }
+
+    .texte-survol {
+        opacity: 0;
+        pointer-events: none;
+    }
 }
