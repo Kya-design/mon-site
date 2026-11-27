@@ -1,4 +1,5 @@
 
+
 /* =========================
    RÉGLAGES GÉNÉRAUX
 ========================= */
@@ -17,7 +18,7 @@ body {
     font-family: Arial, sans-serif;
     background-color: white;
     color: #4169A8;
-    padding-bottom: 120px;
+    padding-bottom: 135px;
 }
 
 
@@ -131,15 +132,11 @@ body {
     background: transparent;
 }
 
-/* Boutons radio invisibles */
-
 .carrousel-uiux input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
 }
-
-/* Zone des images */
 
 .zone-images {
     position: relative;
@@ -157,8 +154,6 @@ body {
     border-radius: 58% 42% 48% 52% / 48% 55% 45% 52%;
     background-color: #4169A8;
 }
-
-/* Bande des 5 images */
 
 .images-uiux {
     display: flex;
@@ -205,7 +200,7 @@ body {
 
 
 /* =========================
-   FLÈCHES DES CARROUSELS PRINCIPAUX
+   FLÈCHES DES CARROUSELS
 ========================= */
 
 .fleche-carrousel {
@@ -549,19 +544,13 @@ body {
     background-color: #F8DCE8;
 }
 
-/* Variante rose */
-
 .galerie-rose {
     background-color: #F8DCE8;
 }
 
-/* Variante bleue */
-
 .galerie-bleue {
     background-color: #E5EBFF;
 }
-
-/* Bande contenant les 4 images */
 
 .images-overlay {
     display: flex;
@@ -578,6 +567,7 @@ body {
     object-fit: contain;
     padding: 12px;
 }
+
 
 /* Flèches des overlays */
 
@@ -627,7 +617,8 @@ body {
     background-color: #4169A8;
 }
 
-/* Points de navigation des overlays */
+
+/* Points des overlays */
 
 .points-overlay {
     position: absolute;
@@ -796,7 +787,7 @@ body {
 @media screen and (max-width: 650px) {
 
     body {
-        padding-bottom: 125px;
+        padding-bottom: 135px;
     }
 
     .entete {
@@ -834,7 +825,7 @@ body {
     .projet-uiux,
     .projet-inverse {
         flex-direction: column;
-        gap: 35px;
+        gap: 55px;
         margin-bottom: 85px;
     }
 
@@ -865,6 +856,7 @@ body {
         font-size: 14px;
     }
 
+
     /* Flèches des carrousels principaux */
 
     .fleche-carrousel {
@@ -880,6 +872,7 @@ body {
     .fleche-suivante {
         right: 5px;
     }
+
 
     /* Fenêtres pop-up */
 
@@ -901,6 +894,7 @@ body {
     .fenetre-overlay p {
         font-size: 15px;
     }
+
 
     /* Carrousels dans les overlays */
 
@@ -935,16 +929,23 @@ body {
         height: 9px;
     }
 
-   /* Version mobile */
 
-@media screen and (max-width: 650px) {
+    /* Footer mobile corrigé */
+
     .footer-fixe {
-        height: 105px;
-        padding: 25px 12px 10px;
+        height: 115px;
+        min-height: 115px;
+        padding: 25px 15px 12px;
+
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, 1fr);
+
         justify-items: center;
-        gap: 5px;
+        align-items: center;
+
+        column-gap: 10px;
+        row-gap: 12px;
     }
 
     .footer-identite {
@@ -952,11 +953,16 @@ body {
     }
 
     .footer-fixe a,
-    .footer-ville {
+    .footer-fixe .footer-ville {
+        display: block;
+        width: 100%;
         font-size: 11px;
+        line-height: 1.4;
         text-align: center;
+        white-space: nowrap;
     }
 }
+
 
 /* =========================
    PETITS ÉCRANS
