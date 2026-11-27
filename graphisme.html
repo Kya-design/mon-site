@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphisme - Mon Portfolio</title>
+    <link rel="stylesheet" href="graphisme.css">
+</head>
+
+<body class="page-graphisme">
+
+    <!-- HEADER -->
+    <header class="entete">
+        <h1 class="logo-site">
+            <a href="index.html">Portfolio</a>
+        </h1>
+
+        <nav class="navigation">
+            <a href="apropos.html">À propos</a>
+            <a href="graphisme.html">Graphisme</a>
+            <a href="ux.html">UI/UX Design</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section-graphisme">
+
+            <div class="titre-section">
+                <h2>Graphisme</h2>
+                <span></span>
+            </div>
+
+            <!-- PROJET 1 : TI KRÉOL -->
+            <article class="projet-carte" id="tikreol">
+
+                <div class="carrousel carrousel-rose">
+
+                    <input type="radio" name="tikreol" id="tikreol-1" checked>
+                    <input type="radio" name="tikreol" id="tikreol-2">
+                    <input type="radio" name="tikreol" id="tikreol-3">
+                    <input type="radio" name="tikreol" id="tikreol-4">
+
+                    <div class="images-carrousel">
+                        <img src="images/livre.png" alt="Projet éditorial Ti Kréol">
+                        <img src="images/livre ouvert.png" alt="Deuxième vue du projet Ti Kréol">
+                        <img src="images/carte ti kréol.jpg" alt="Détail du projet Ti Kréol">
+                        <img src="images/4.ISLAND.png" alt="Détail du projet Ti Kréol">
+                    </div>
+
+                    <div class="commandes">
+                        <label for="tikreol-1" aria-label="Image 1"></label>
+                        <label for="tikreol-2" aria-label="Image 2"></label>
+                        <label for="tikreol-3" aria-label="Image 3"></label>
+                        <label for="tikreol-4" aria-label="Image 4"></label>
+                    </div>
+
+                </div>
+
+                <div class="fiche-projet fiche-rose">
+                    <h3>Ti Kréol</h3>
+                    <div class="trait-decoratif"></div>
+
+                    <p>
+                        Une application interactive accompagnée d’un
+                        support hybride qui combine des outils numériques
+                        et physiques. Destinée aux élèves de cycle 2 (CP,
+                        CE1, CE2) et à leurs enseignants, elle propose une
+                        utilisation en classe via des tablettes et des cartes
+                        pédagogiques, ainsi qu’à la maison avec un livre
+                        pop-up. Le projet vise à faciliter l’apprentissage
+                        du créole réunionnais en valorisant le patrimoine
+                        culturel de l’île (musique, danse, histoire,
+                        biodiversité).
+                    </p>
+
+                    <a href="https://drive.google.com/file/d/1iXh3AfBdNA_oUgShg_OjVdioUaNxFA5g/preview" class="bouton-projet bouton-teaser">
+                        Voir le teaser <span>▶</span>
+                    </a>
+
+                    <a href="#detail-tikreol" class="bouton-projet">
+                        Découvrir le projet <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- OVERLAY VIDÉO TI KRÉOL -->
+            <div id="teaser-tikreol" class="overlay-teaser">
+
+                <div class="contenu-teaser">
+
+                    <a href="#tikreol" class="fermer-teaser" aria-label="Fermer">×</a>
+
+                    <h2>Teaser Ti Kréol</h2>
+
+                    <video id="video-tikreol" controls preload="metadata">
+                        <source src="./video/Teaser.mp4" type="video/mp4">
+                        Ton navigateur ne peut pas lire cette vidéo.
+                    </video>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJET 2 : AFFICHE -->
+            <article class="projet-carte projet-inverse">
+
+                <div class="carrousel carrousel-bleu">
+
+                    <input type="radio" name="affiche" id="affiche-1" checked>
+                    <input type="radio" name="affiche" id="affiche-2">
+                    <input type="radio" name="affiche" id="affiche-3">
+
+                    <div class="images-carrousel">
+                        <img src="images/idée affiche-01.jpg" alt="Affiche événementielle">
+                        <img src="images/idée affiche-02.jpg" alt="Deuxième affiche">
+                        <img src="images/idée affiche-03.jpg" alt="Détail de l'affiche">
+                    </div>
+
+                    <div class="commandes">
+                        <label for="affiche-1" aria-label="Image 1"></label>
+                        <label for="affiche-2" aria-label="Image 2"></label>
+                        <label for="affiche-3" aria-label="Image 3"></label>
+                    </div>
+
+                </div>
+
+                <div class="fiche-projet fiche-bleue" id="fiche-affiche">
+                    <h3>Affiches fictives événementielles</h3>
+                    <div class="trait-decoratif"></div>
+
+                    <p>
+                        Une affiche graphique pour promouvoir un événement
+                        culturel, avec une identité visuelle forte et moderne.
+                    </p>
+
+                    <a href="#detail-affiche" class="bouton-projet">
+                        Découvrir le projet <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- PROJET 3 : LOGO KYA -->
+            <article class="projet-carte">
+
+                <div class="carrousel carrousel-bleu">
+
+                    <input type="radio" name="kya" id="kya-1" checked>
+                    <input type="radio" name="kya" id="kya-2">
+                    <input type="radio" name="kya" id="kya-3">
+
+                    <div class="images-carrousel">
+                        <img src="images/logo kya.png" alt="Logo KYA">
+                        <img src="images/kya-2.jpg" alt="Deuxième présentation du logo KYA">
+                        <img src="images/kya-3.jpg" alt="Déclinaison de l'identité KYA">
+                    </div>
+
+                    <div class="commandes">
+                        <label for="kya-1" aria-label="Image 1"></label>
+                        <label for="kya-2" aria-label="Image 2"></label>
+                        <label for="kya-3" aria-label="Image 3"></label>
+                    </div>
+
+                </div>
+
+                <div class="fiche-projet fiche-rose" id="fiche-kya">
+                    <h3>Création de logo</h3>
+                    <div class="trait-decoratif"></div>
+
+                    <p>
+                        Une identité visuelle moderne et minimaliste
+                        imaginée pour la marque KYA.
+                    </p>
+
+                    <a href="#detail-kya" class="bouton-projet">
+                        Découvrir le projet <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- PROJET 4 : CARTON D'INVITATION -->
+            <article class="projet-carte projet-inverse">
+
+                <div class="carrousel carrousel-rose">
+
+                    <input type="radio" name="invitation" id="invitation-1" checked>
+                    <input type="radio" name="invitation" id="invitation-2">
+                    <input type="radio" name="invitation" id="invitation-3">
+
+                    <div class="images-carrousel">
+                        <img src="images/carton d'invitation.png" alt="Carton d'invitation">
+                        <img src="images/carte d'invitation odyssé.png" alt="Deuxième vue du carton d'invitation">
+                        <img src="images/carte d'invitation odyssé verso.png" alt="Détail du carton d'invitation">
+                    </div>
+
+                    <div class="commandes">
+                        <label for="invitation-1" aria-label="Image 1"></label>
+                        <label for="invitation-2" aria-label="Image 2"></label>
+                        <label for="invitation-3" aria-label="Image 3"></label>
+                    </div>
+
+                </div>
+
+                <div class="fiche-projet fiche-bleue" id="fiche-invitation">
+                    <h3>Carton d'invitation</h3>
+                    <div class="trait-decoratif"></div>
+
+                    <p>
+                        Un faire-part élégant et raffiné pour un événement
+                        spécial, avec un travail autour de la typographie
+                        et de la composition.
+                    </p>
+
+                    <a href="#detail-invitation" class="bouton-projet">
+                        Découvrir le projet <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- PROJET 5 : ENTRE LES PAGES -->
+            <article class="projet-carte">
+
+                <div class="carrousel carrousel-rose">
+
+                    <input type="radio" name="projet5" id="projet5-1" checked>
+                    <input type="radio" name="projet5" id="projet5-2">
+                    <input type="radio" name="projet5" id="projet5-3">
+
+                    <div class="images-carrousel">
+                        <img src="images/mockup magazine 1ère.png" alt="Première image du magazine Entre les pages">
+                        <img src="images/mockup magazine 2ème.png" alt="Deuxième image du magazine Entre les pages">
+                        <img src="images/mockup magazine.png" alt="Troisième image du magazine Entre les pages">
+                    </div>
+
+                    <div class="commandes">
+                        <label for="projet5-1" aria-label="Image 1"></label>
+                        <label for="projet5-2" aria-label="Image 2"></label>
+                        <label for="projet5-3" aria-label="Image 3"></label>
+                    </div>
+
+                </div>
+
+                <div class="fiche-projet fiche-rose" id="fiche-entrelespages">
+                    <h3>Entre les pages</h3>
+                    <div class="trait-decoratif"></div>
+
+                    <p>
+                        ENTRE LES PAGES est un projet fictif de création d'un magazine indépendant consacré à la culture littéraire et aux tendances actuelles de lecture.
+                        Il explore différents genres littéraires, le phénomène BookTok et les nouveautés éditoriales.
+                        Ce projet permet d'imaginer un univers éditorial complet, alliant contenu rédactionnel,
+                        direction artistique et création graphique.
+                    </p>
+
+                    <a href="#detail-projet5" class="bouton-projet">
+                        Découvrir le projet <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+        </section>
+    </main>
+
+
+    <!-- OVERLAY 1 : TI KRÉOL -->
+    <section id="detail-tikreol" class="overlay">
+        <div class="fenetre-projet">
+            <a href="#" class="fermer-overlay" aria-label="Fermer">×</a>
+
+            <h2>Ti Kréol</h2>
+            <div class="trait-decoratif"></div>
+
+            <p>
+                Un projet éditorial autour de la culture créole,
+                mêlant outils numériques et physiques. En s’appuyant sur une immersion culturelle
+                ludique, « Ti Kréol » contribue à sensibiliser à la
+                richesse linguistique et identitaire de La Réunion
+                tout en stimulant la curiosité et la créativité des
+                enfants.
+            </p>
+
+            <h3>Détails du projet</h3>
+            <ul>
+                <li>Création d'un univers graphique</li>
+                <li>Travail d'illustration</li>
+                <li>Recherche expérience utilisateur</li>
+                <li>Design d'interaction</li>
+                <li>Mise en page éditoriale</li>
+            </ul>
+
+            <p><strong>Logiciels :</strong> Illustrator, Photoshop, InDesign, Figma</p>
+
+            <a href="#" class="bouton-fermer">Fermer</a>
+        </div>
+    </section>
+
+
+    <!-- OVERLAY 2 : AFFICHE -->
+    <section id="detail-affiche" class="overlay">
+        <div class="fenetre-projet">
+            <a href="#" class="fermer-overlay" aria-label="Fermer">×</a>
+
+            <h2>Affiches fictives événementielles</h2>
+            <div class="trait-decoratif"></div>
+
+            <p>
+                Une création graphique destinée à promouvoir
+                un événement culturel fictif et à attirer le regard.
+            </p>
+
+            <h3>Détails du projet</h3>
+            <ul>
+                <li>Recherche graphique</li>
+                <li>Composition et hiérarchie visuelle</li>
+                <li>Création de l'affiche</li>
+            </ul>
+
+            <p><strong>Logiciels :</strong> Illustrator, Photoshop</p>
+
+            <a href="#" class="bouton-fermer">Fermer</a>
+        </div>
+    </section>
+
+
+    <!-- OVERLAY 3 : KYA -->
+    <section id="detail-kya" class="overlay">
+        <div class="fenetre-projet">
+            <a href="#" class="fermer-overlay" aria-label="Fermer">×</a>
+
+            <h2>Création de logo KYA</h2>
+            <div class="trait-decoratif"></div>
+
+            <p>
+                Création d'une identité visuelle moderne et minimaliste,
+                pensée pour représenter l'univers de la marque KYA.
+            </p>
+
+            <h3>Détails du projet</h3>
+            <ul>
+                <li>Recherche d'identité</li>
+                <li>Création du logotype</li>
+                <li>Déclinaisons graphiques</li>
+            </ul>
+
+            <p><strong>Logiciels :</strong> Illustrator, Photoshop</p>
+
+            <a href="#" class="bouton-fermer">Fermer</a>
+        </div>
+    </section>
+
+
+    <!-- OVERLAY 4 : INVITATION -->
+    <section id="detail-invitation" class="overlay">
+        <div class="fenetre-projet">
+            <a href="#" class="fermer-overlay" aria-label="Fermer">×</a>
+
+            <h2>Carton d'invitation</h2>
+            <div class="trait-decoratif"></div>
+
+            <p>
+                Un projet de création graphique autour d'un faire-part
+                élégant, avec une attention particulière portée
+                à la typographie et aux détails.
+            </p>
+
+            <h3>Détails du projet</h3>
+            <ul>
+                <li>Recherche d'ambiance</li>
+                <li>Choix typographiques</li>
+                <li>Mise en page du faire-part</li>
+            </ul>
+
+            <p><strong>Logiciels :</strong> Illustrator, InDesign</p>
+
+            <a href="#" class="bouton-fermer">Fermer</a>
+        </div>
+    </section>
+
+
+    <!-- OVERLAY 5 : ENTRE LES PAGES -->
+    <section id="detail-projet5" class="overlay">
+        <div class="fenetre-projet">
+
+            <a href="#" class="fermer-overlay" aria-label="Fermer">×</a>
+
+            <h2>Entre les pages</h2>
+            <div class="trait-decoratif"></div>
+
+            <p>
+                Entre les Pages est un projet fictif de création éditoriale autour de l'univers du livre et de la culture littéraire.
+                Ce magazine de 16 pages a été imaginé pour mettre en lumière les nouvelles tendances de lecture et faire découvrir différents univers littéraires.
+                Il aborde plusieurs thématiques, notamment l'évolution des genres de romance (new romance, dark romance et romantasy),
+                l'influence de BookTok sur les habitudes des lecteurs, les bienfaits de la lecture ainsi qu'une sélection de nouveautés littéraires.
+                Le magazine comprend également une interview fictive d'une autrice et un quiz autour de la littérature.
+                La création de ce projet repose sur un travail de direction artistique, de mise en page et de recherche typographique.
+                L'identité visuelle associe des couleurs chaleureuses, des typographies expressives,
+                des photographies et des compositions graphiques variées afin de créer un univers éditorial à la fois contemporain et inspiré de l'esthétique vintage.
+                L'objectif était d'imaginer et de concevoir un magazine cohérent et attractif, en accordant autant d'importance au contenu qu'à son traitement visuel,
+                tout en proposant une expérience de lecture agréable et dynamique.
+            </p>
+
+            <h3>Détails du projet</h3>
+
+            <ul>
+                <li>Recherche graphique</li>
+                <li>Création visuelle</li>
+                <li>Déclinaisons du projet</li>
+            </ul>
+
+            <p><strong>Logiciels :</strong> Photoshop, InDesign</p>
+
+            <a href="#" class="bouton-fermer">Fermer</a>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer-fixe">
+
+        <svg class="footer-forme" viewBox="0 0 1440 120"
+            preserveAspectRatio="none" aria-hidden="true">
+            <path d="
+                M0,28
+                C90,28 100,5 190,10
+                C270,15 280,0 360,8
+                C450,20 480,35 560,24
+                C650,10 700,18 780,25
+                C870,34 930,5 1010,10
+                C1100,16 1120,2 1200,5
+                C1300,10 1350,0 1440,5
+                L1440,120 L0,120 Z
+            " />
+        </svg>
+
+        <div class="footer-identite">
+            <div class="footer-logo"></div>
+            <span>Portfolio</span>
+        </div>
+
+        <a href="tel:0612094740">06.12.09.47.40</a>
+
+        <a href="mailto:kelsy-jaya@hotmail.fr">
+            kelsy-jaya@hotmail.fr
+        </a>
+
+        <a href="https://www.instagram.com/jaya_5292/"
+            target="_blank" rel="noopener noreferrer">
+            @jaya_5292
+        </a>
+
+        <span class="footer-ville">Chambéry</span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT : FLÈCHES DES CARROUSELS -->
+    <script>
+        document.querySelectorAll(".carrousel").forEach(carrousel => {
+
+            const radios = carrousel.querySelectorAll('input[type="radio"]');
+
+            if (radios.length === 0) return;
+
+            // Création de la flèche précédente
+            const precedente = document.createElement("button");
+
+            precedente.type = "button";
+            precedente.className = "fleche-carrousel fleche-precedente";
+            precedente.innerHTML = "‹";
+            precedente.setAttribute("aria-label", "Image précédente");
+
+            // Création de la flèche suivante
+            const suivante = document.createElement("button");
+
+            suivante.type = "button";
+            suivante.className = "fleche-carrousel fleche-suivante";
+            suivante.innerHTML = "›";
+            suivante.setAttribute("aria-label", "Image suivante");
+
+            // Ajout des flèches au carrousel
+            carrousel.appendChild(precedente);
+            carrousel.appendChild(suivante);
+
+            // Fonction pour changer d'image
+            function changerImage(direction) {
+
+                let index = Array.from(radios).findIndex(radio => radio.checked);
+
+                index = (index + direction + radios.length) % radios.length;
+
+                radios[index].checked = true;
+            }
+
+            // Événements des flèches
+            precedente.addEventListener("click", () => {
+                changerImage(-1);
+            });
+
+            suivante.addEventListener("click", () => {
+                changerImage(1);
+            });
+
+        });
+    </script>
+
+
+    <!-- JAVASCRIPT : VIDÉO TI KRÉOL -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const video = document.getElementById("video-tikreol");
+            const bouton = document.querySelector(".bouton-teaser");
+            const fermer = document.querySelector(".fermer-teaser");
+
+            if (video && bouton) {
+
+                bouton.addEventListener("click", function () {
+                    video.currentTime = 0;
+                    video.play().catch(function (erreur) {
+                        console.log("Lecture vidéo impossible :", erreur);
+                    });
+                });
+
+            }
+
+            if (video && fermer) {
+
+                fermer.addEventListener("click", function () {
+                    video.pause();
+                    video.currentTime = 0;
+                });
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

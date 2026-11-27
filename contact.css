@@ -1,0 +1,394 @@
+
+/* =========================
+   1. BASE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 85px;
+    background-color: #FFFFFF;
+    color: #111111;
+}
+
+
+/* =========================
+   2. HEADER COMMUN
+========================= */
+
+.entete {
+    width: 100%;
+    padding: 45px 20px;
+    text-align: center;
+    background-color: #F5D547;
+}
+
+.logo-site {
+    margin-bottom: 50px;
+    font-size: 57px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.logo-site a {
+    color: #4169A8;
+    text-decoration: none;
+}
+
+.logo-site a:visited {
+    color: #4169A8;
+}
+
+.logo-site a:hover {
+    color: #D52B68;
+}
+
+
+/* =========================
+   3. NAVIGATION COMMUNE
+========================= */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+.navigation a {
+    color: #4169A8;
+    font-size: 20px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+    color: #D52B68;
+}
+
+
+/* =========================
+   4. PAGE CONTACT
+========================= */
+
+.page-contact {
+    --bleu: #4169A8;
+    --bleu-clair: #E8EFF8;
+    --bleu-fonce: #294D82;
+}
+
+.contact {
+    width: 90%;
+    max-width: 1270px;
+    margin: 24px auto 50px;
+}
+
+
+.contact h2 {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    margin-bottom: 46px;
+    color: var(--bleu);
+    font-size: 45px;
+    font-weight: 700;
+}
+
+.contact h2::after {
+    content: "";
+    flex: 1;
+    height: 3px;
+    background-color: var(--bleu);
+}
+
+
+
+/* Organisation du contenu */
+
+.contact-contenu {
+    display: grid;
+    grid-template-columns: minmax(260px, 388px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(40px, 8vw, 120px);
+}
+
+
+/* Portrait */
+
+.contact-portrait {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    background-color: #4169A8;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.contact-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* Coordonnées */
+
+.coordonnees {
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+}
+
+.contact-ligne {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    color: var(--bleu-fonce);
+    font-size: clamp(18px, 2.5vw, 32px);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-ligne:hover {
+    color: #D52B68;
+}
+
+
+/* Carrés bleus */
+
+.contact-icone {
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bleu);
+    border-radius: 10px;
+    color: white;
+    font-size: 36px;
+    transition: background-color 0.3s ease;
+}
+
+.contact-ligne:hover .contact-icone {
+    background-color: #D52B68;
+}
+
+
+
+/* FOOTER AVEC BORDURE ONDULÉE */
+
+.footer-fixe {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 9999;
+
+    width: 100%;
+    height: 100px;
+    padding: 25px 5% 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: transparent;
+}
+
+/* Forme jaune ondulée */
+
+.footer-forme {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: visible;
+}
+
+.footer-forme path {
+    fill: #F5D547;
+}
+
+/* Logo */
+
+.footer-identite {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #4169A8;
+}
+
+.footer-identite span {
+    color: #4169A8;
+    font-size: 18px;
+}
+
+/* Liens */
+
+.footer-fixe a,
+.footer-ville {
+    color: #4169A8;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.footer-fixe a:hover {
+    color: #D52B68;
+}
+
+/* Version mobile */
+
+@media screen and (max-width: 650px) {
+    .footer-fixe {
+        height: 105px;
+        padding: 25px 12px 10px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+        gap: 5px;
+    }
+
+    .footer-identite {
+        display: none;
+    }
+
+    .footer-fixe a,
+    .footer-ville {
+        font-size: 11px;
+        text-align: center;
+    }
+}
+
+/* =========================
+   6. TABLETTE
+========================= */
+
+@media screen and (max-width: 900px) {
+
+    .logo-site {
+        font-size: 42px;
+    }
+
+    .navigation {
+        gap: 25px;
+    }
+
+    .contact-contenu {
+        grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+        gap: 36px;
+    }
+
+    .contact-portrait {
+        height: 430px;
+        padding: 16px;
+    }
+
+    .contact-ligne {
+        gap: 20px;
+        font-size: 20px;
+    }
+
+    .contact-icone {
+        width: 65px;
+        height: 65px;
+        font-size: 28px;
+    }
+
+    .coordonnees {
+        gap: 35px;
+    }
+}
+
+
+/* =========================
+   7. MOBILE
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding-bottom: 75px;
+    }
+
+    .entete {
+        padding: 35px 14px;
+    }
+
+    .logo-site {
+        font-size: 36px;
+        margin-bottom: 25px;
+    }
+
+    .navigation {
+        gap: 15px;
+        padding: 0 15px;
+    }
+
+    .navigation a {
+        font-size: 15px;
+    }
+
+    .contact {
+        width: 88%;
+        margin-top: 24px;
+    }
+
+    .contact h2 {
+        font-size: 32px;
+        margin-bottom: 24px;
+    }
+
+    .contact-contenu {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .contact-portrait {
+        width: min(100%, 330px);
+        height: 420px;
+        margin: 0 auto;
+        padding: 16px;
+    }
+
+    .coordonnees {
+        gap: 25px;
+    }
+
+    .contact-ligne {
+        gap: 20px;
+        font-size: 17px;
+    }
+
+    .contact-icone {
+        width: 50px;
+        height: 50px;
+        font-size: 23px;
+    }
+
+}
+
+

@@ -1,0 +1,346 @@
+/* =========================
+   1. BASE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 85px;
+}
+
+body.page-accueil {
+    background-color: #4169A8;
+    color: #111111;
+}
+
+
+/* =========================
+   2. HEADER COMMUN
+========================= */
+
+.entete {
+    width: 100%;
+    padding: 45px 20px;
+    text-align: center;
+    background-color: #F5D547;
+}
+
+.logo-site {
+    margin-bottom: 50px;
+    font-size: 57px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.logo-site a {
+    color: #4169A8;
+    text-decoration: none;
+}
+
+.logo-site a:visited {
+    color: #4169A8;
+}
+
+.logo-site a:hover {
+    color: #D52B68;
+}
+
+
+/* =========================
+   3. NAVIGATION COMMUNE
+========================= */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+.navigation a {
+    color: #4169A8;
+    font-size: 20px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+    color: #D52B68;
+}
+
+
+/* =========================
+   4. PROJETS
+========================= */
+
+.projets {
+    width: 90%;
+    max-width: 1250px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: 16px;
+}
+
+/* Grande image */
+
+.projet-principal {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.projet-principal img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Galerie */
+
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+    gap: 5px;
+}
+
+.projet {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.projet img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Effet de zoom */
+
+.projet:hover img,
+.projet-principal:hover img {
+    transform: scale(1.06);
+}
+
+/* Texte au survol */
+
+.texte-survol {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    background-color: rgba(65, 105, 168, 0.85);
+    color: white;
+
+    font-size: 20px;
+    text-align: center;
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Apparition du texte */
+
+.projet:hover .texte-survol,
+.projet-principal:hover .texte-survol {
+    opacity: 1;
+}
+
+/* =========================
+   5. AUTRES SECTIONS
+========================= */
+
+body.page-accueil main section:not(.projets) {
+    min-height: 400px;
+    padding: 100px 10%;
+    text-align: center;
+}
+
+
+
+/* FOOTER AVEC BORDURE ONDULÉE */
+
+.footer-fixe {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 9999;
+
+    width: 100%;
+    height: 100px;
+    padding: 25px 5% 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: transparent;
+}
+
+/* Forme jaune ondulée */
+
+.footer-forme {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: visible;
+}
+
+.footer-forme path {
+    fill: #F5D547;
+}
+
+/* Logo */
+
+.footer-identite {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #4169A8;
+}
+
+.footer-identite span {
+    color: #4169A8;
+    font-size: 18px;
+}
+
+/* Liens */
+
+.footer-fixe a,
+.footer-ville {
+    color: #4169A8;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.footer-fixe a:hover {
+    color: #D52B68;
+}
+
+/* Version mobile */
+
+@media screen and (max-width: 650px) {
+    .footer-fixe {
+        height: 105px;
+        padding: 25px 12px 10px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+        gap: 5px;
+    }
+
+    .footer-identite {
+        display: none;
+    }
+
+    .footer-fixe a,
+    .footer-ville {
+        font-size: 11px;
+        text-align: center;
+    }
+}
+
+/* =========================
+   7. TABLETTE
+========================= */
+
+@media screen and (max-width: 900px) {
+
+    .logo-site {
+        font-size: 42px;
+    }
+
+    .navigation {
+        gap: 25px;
+    }
+
+    .projets {
+        width: 94%;
+        gap: 12px;
+    }
+
+    .texte-survol {
+        font-size: 16px;
+    }
+}
+
+
+/* =========================
+   8. MOBILE
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding-bottom: 75px;
+    }
+
+    .entete {
+        padding: 35px 14px;
+    }
+
+    .logo-site {
+        font-size: 36px;
+        margin-bottom: 25px;
+    }
+
+    .navigation {
+        gap: 15px;
+        padding: 0 15px;
+    }
+
+    .navigation a {
+        font-size: 15px;
+    }
+
+    .projets {
+        width: 92%;
+        grid-template-columns: 1fr;
+    }
+
+    .galerie {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .texte-survol {
+        font-size: 15px;
+        padding: 8px;
+    }
+
+    
+}

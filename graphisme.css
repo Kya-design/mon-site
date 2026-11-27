@@ -1,0 +1,909 @@
+/* =========================
+   1. BASE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 85px;
+    background-color: #FFFFFF;
+    color: #111111;
+
+    --rose: #D52B68;
+    --rose-clair: #FAD4E3;
+    --bleu: #4169A8;
+    --bleu-clair: #D8E5FA;
+}
+
+
+/* =========================
+   2. HEADER COMMUN
+========================= */
+
+.entete {
+    width: 100%;
+    padding: 45px 20px;
+    text-align: center;
+    background-color: #F5D547;
+}
+
+.logo-site {
+    margin-bottom: 50px;
+    font-size: 57px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.logo-site a {
+    color: #4169A8;
+    text-decoration: none;
+}
+
+.logo-site a:visited {
+    color: #4169A8;
+}
+
+.logo-site a:hover {
+    color: #D52B68;
+}
+
+
+/* =========================
+   3. NAVIGATION COMMUNE
+========================= */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+.navigation a {
+    color: #4169A8;
+    font-size: 20px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+    color: #D52B68;
+}
+
+
+/* =========================
+   4. TITRE DE LA PAGE
+========================= */
+
+.section-graphisme {
+    width: 92%;
+    max-width: 1350px;
+    margin: 30px auto 70px;
+}
+
+.titre-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.titre-section h2 {
+    color: var(--bleu);
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 600;
+}
+
+.titre-section span {
+    flex: 1;
+    height: 2px;
+    background-color: var(--bleu);
+}
+
+
+/* =========================
+   5. ORGANISATION DES PROJETS
+========================= */
+
+.projet-carte {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 35px;
+    margin-bottom: 65px;
+    min-height: 300px;
+}
+
+.projet-inverse .carrousel {
+    order: 2;
+}
+
+.projet-inverse .fiche-projet {
+    order: 1;
+}
+
+
+/* =========================
+   6. CARROUSELS
+========================= */
+
+.carrousel {
+    position: relative;
+    min-width: 0;
+    height: 290px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Formes organiques derrière les photos */
+
+.carrousel::before {
+    content: "";
+    position: absolute;
+    inset: 12% 3%;
+    z-index: 0;
+    border-radius: 38% 62% 55% 45% / 48% 42% 58% 52%;
+    transform: rotate(-5deg);
+}
+
+.carrousel-rose::before {
+    background-color: var(--rose);
+}
+
+.carrousel-bleu::before {
+    background-color: var(--bleu);
+}
+
+/* Masquer les boutons radio */
+
+.carrousel input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Images */
+
+.images-carrousel {
+    position: relative;
+    z-index: 1;
+    width: 76%;
+    height: 82%;
+    transform: rotate(-3deg);
+}
+
+.images-carrousel img {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    object-fit: contain;
+    background-color: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 7px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.17);
+    cursor: zoom-in;
+    transition: transform 0.5s ease;
+    transform-origin: center;
+}
+
+.images-carrousel img:hover {
+    transform: scale(1.2);
+    z-index: 10;
+    position: relative;
+}
+
+/* Positionnement de l'ancre Ti Kréol */
+
+#tikreol {
+    scroll-margin-top: 25px;
+}
+
+/* Affichage de la bonne image */
+
+#tikreol-1:checked ~ .images-carrousel img:nth-child(1),
+#tikreol-2:checked ~ .images-carrousel img:nth-child(2),
+#tikreol-3:checked ~ .images-carrousel img:nth-child(3),
+#tikreol-4:checked ~ .images-carrousel img:nth-child(4),
+
+#affiche-1:checked ~ .images-carrousel img:nth-child(1),
+#affiche-2:checked ~ .images-carrousel img:nth-child(2),
+#affiche-3:checked ~ .images-carrousel img:nth-child(3),
+
+#kya-1:checked ~ .images-carrousel img:nth-child(1),
+#kya-2:checked ~ .images-carrousel img:nth-child(2),
+#kya-3:checked ~ .images-carrousel img:nth-child(3),
+
+#invitation-1:checked ~ .images-carrousel img:nth-child(1),
+#invitation-2:checked ~ .images-carrousel img:nth-child(2),
+#invitation-3:checked ~ .images-carrousel img:nth-child(3),
+
+#projet5-1:checked ~ .images-carrousel img:nth-child(1),
+#projet5-2:checked ~ .images-carrousel img:nth-child(2),
+#projet5-3:checked ~ .images-carrousel img:nth-child(3) {
+    display: block;
+}
+
+
+/* =========================
+   7. FLÈCHES DES CARROUSELS
+========================= */
+
+.fleche-carrousel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #FFFFFF;
+    color: var(--rose);
+
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+
+    transition: all 0.3s ease;
+}
+
+.fleche-precedente {
+    left: 5px;
+}
+
+.fleche-suivante {
+    right: 5px;
+}
+
+/* Couleur des flèches selon le carrousel */
+
+.carrousel-rose .fleche-carrousel {
+    color: var(--rose);
+}
+
+.carrousel-bleu .fleche-carrousel {
+    color: var(--bleu);
+}
+
+.carrousel-rose .fleche-carrousel:hover {
+    background-color: var(--rose);
+    color: #FFFFFF;
+}
+
+.carrousel-bleu .fleche-carrousel:hover {
+    background-color: var(--bleu);
+    color: #FFFFFF;
+}
+
+.fleche-carrousel:focus-visible {
+    outline: 3px solid #222222;
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   8. POINTS DE NAVIGATION
+========================= */
+
+.commandes {
+    position: absolute;
+    z-index: 6;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 10px;
+}
+
+.commandes label {
+    display: block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+
+    background-color: #FFFFFF;
+    border: 1px solid var(--bleu);
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Couleur du point sélectionné */
+
+#tikreol-1:checked ~ .commandes label[for="tikreol-1"],
+#tikreol-2:checked ~ .commandes label[for="tikreol-2"],
+#tikreol-3:checked ~ .commandes label[for="tikreol-3"],
+#tikreol-4:checked ~ .commandes label[for="tikreol-4"],
+
+#affiche-1:checked ~ .commandes label[for="affiche-1"],
+#affiche-2:checked ~ .commandes label[for="affiche-2"],
+#affiche-3:checked ~ .commandes label[for="affiche-3"],
+
+#kya-1:checked ~ .commandes label[for="kya-1"],
+#kya-2:checked ~ .commandes label[for="kya-2"],
+#kya-3:checked ~ .commandes label[for="kya-3"],
+
+#invitation-1:checked ~ .commandes label[for="invitation-1"],
+#invitation-2:checked ~ .commandes label[for="invitation-2"],
+#invitation-3:checked ~ .commandes label[for="invitation-3"],
+
+#projet5-1:checked ~ .commandes label[for="projet5-1"],
+#projet5-2:checked ~ .commandes label[for="projet5-2"],
+#projet5-3:checked ~ .commandes label[for="projet5-3"] {
+    background-color: var(--rose);
+}
+
+
+/* =========================
+   9. TEASER VIDÉO TI KRÉOL
+========================= */
+
+.bouton-teaser {
+    margin-top: 10px;
+    background-color: #4169A8;
+    color: #FFFFFF;
+}
+
+.bouton-teaser,
+.bouton-projet {
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.overlay-teaser {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background-color: rgba(0, 0, 0, 0.85);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.3s ease;
+}
+
+.overlay-teaser:target {
+    opacity: 1;
+    visibility: visible;
+}
+
+.contenu-teaser {
+    position: relative;
+    width: 90%;
+    max-width: 850px;
+    padding: 35px;
+
+    background-color: #FFFFFF;
+    border-radius: 20px;
+
+    text-align: center;
+}
+
+.contenu-teaser h2 {
+    color: #D52B68;
+    margin-bottom: 25px;
+}
+
+.contenu-teaser video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+    background-color: #000000;
+    border-radius: 10px;
+}
+
+.fermer-teaser {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+
+    color: #D52B68;
+    font-size: 35px;
+    text-decoration: none;
+}
+
+
+/* =========================
+   10. BLOCS DE TEXTE
+========================= */
+
+.fiche-projet {
+    min-height: 230px;
+    padding: 35px 40px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    border-radius: 35px;
+}
+
+.fiche-rose {
+    background-color: var(--rose-clair);
+}
+
+.fiche-bleue {
+    background-color: var(--bleu-clair);
+}
+
+.fiche-projet h3 {
+    margin-bottom: 12px;
+    font-size: clamp(23px, 2.5vw, 32px);
+    font-weight: 600;
+}
+
+.fiche-rose h3 {
+    color: var(--rose);
+}
+
+.fiche-bleue h3 {
+    color: var(--bleu);
+}
+
+.trait-decoratif {
+    width: 65px;
+    height: 3px;
+    margin-bottom: 14px;
+    background-color: var(--rose);
+}
+
+.fiche-bleue .trait-decoratif {
+    background-color: var(--bleu);
+}
+
+.fiche-projet p {
+    max-width: 550px;
+    margin-bottom: 20px;
+    font-size: 17px;
+    line-height: 1.45;
+    color: #17243B;
+}
+
+
+/* Boutons */
+
+.bouton-projet {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 30px;
+
+    color: #FFFFFF;
+    font-size: 15px;
+    text-decoration: none;
+
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.fiche-rose .bouton-projet {
+    background-color: var(--rose);
+}
+
+.fiche-bleue .bouton-projet {
+    background-color: var(--bleu);
+}
+
+.bouton-projet:hover {
+    transform: translateY(-3px);
+    background-color: #222222;
+}
+
+
+/* =========================
+   11. OVERLAYS DES PROJETS
+========================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background-color: rgba(15, 25, 45, 0.65);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Ouverture grâce à :target */
+
+.overlay:target {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.fenetre-projet {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 45px;
+    border-radius: 25px;
+
+    background-color: #FFFFFF;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* Croix de fermeture */
+
+.fermer-overlay {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+
+    color: var(--rose);
+    font-size: 35px;
+    text-decoration: none;
+}
+
+/* Titres et textes */
+
+.fenetre-projet h2 {
+    margin-bottom: 12px;
+    color: var(--rose);
+    font-size: 32px;
+}
+
+.fenetre-projet .trait-decoratif {
+    margin-bottom: 20px;
+}
+
+.fenetre-projet p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.fenetre-projet h3 {
+    margin-bottom: 12px;
+    color: var(--bleu);
+    font-size: 20px;
+}
+
+.fenetre-projet ul {
+    padding-left: 22px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.fenetre-projet li::marker {
+    color: var(--rose);
+}
+
+/* Bouton fermer */
+
+.bouton-fermer {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 25px;
+
+    border-radius: 25px;
+
+    background-color: var(--bleu);
+    color: #FFFFFF;
+    text-decoration: none;
+
+    transition: background-color 0.3s;
+}
+
+.bouton-fermer:hover {
+    background-color: var(--rose);
+}
+
+
+/* =========================
+   12. FOOTER
+========================= */
+
+.footer-fixe {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 9999;
+
+    width: 100%;
+    height: 100px;
+    padding: 25px 5% 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: transparent;
+}
+
+/* Forme jaune ondulée */
+
+.footer-forme {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+    overflow: visible;
+}
+
+.footer-forme path {
+    fill: #F5D547;
+}
+
+/* Logo */
+
+.footer-identite {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #4169A8;
+}
+
+.footer-identite span {
+    color: #4169A8;
+    font-size: 18px;
+}
+
+/* Liens */
+
+.footer-fixe a,
+.footer-ville {
+    color: #4169A8;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.footer-fixe a:hover {
+    color: #D52B68;
+}
+
+
+/* =========================
+   13. TABLETTE
+========================= */
+
+@media screen and (max-width: 900px) {
+
+    .logo-site {
+        font-size: 42px;
+    }
+
+    .navigation {
+        gap: 25px;
+    }
+
+    .section-graphisme {
+        width: 94%;
+    }
+
+    .projet-carte {
+        gap: 18px;
+    }
+
+    .carrousel {
+        height: 240px;
+    }
+
+    .fiche-projet {
+        min-height: 210px;
+        padding: 25px;
+    }
+
+    .fiche-projet p {
+        font-size: 15px;
+    }
+
+    .fleche-carrousel {
+        width: 36px;
+        height: 36px;
+        font-size: 27px;
+    }
+}
+
+
+/* =========================
+   14. FOOTER MOBILE
+========================= */
+
+@media screen and (max-width: 650px) {
+
+    .footer-fixe {
+        height: 105px;
+        padding: 25px 12px 10px;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+        gap: 5px;
+    }
+
+    .footer-identite {
+        display: none;
+    }
+
+    .footer-fixe a,
+    .footer-ville {
+        font-size: 11px;
+        text-align: center;
+    }
+}
+
+
+/* =========================
+   15. MOBILE
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding-bottom: 75px;
+    }
+
+    .entete {
+        padding: 35px 14px;
+    }
+
+    .logo-site {
+        font-size: 36px;
+        margin-bottom: 25px;
+    }
+
+    .navigation {
+        gap: 15px;
+        padding: 0 15px;
+    }
+
+    .navigation a {
+        font-size: 15px;
+    }
+
+    .section-graphisme {
+        width: 90%;
+        margin-top: 25px;
+    }
+
+    .titre-section {
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .titre-section h2 {
+        font-size: 34px;
+    }
+
+    .projet-carte {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 45px;
+    }
+
+    .projet-inverse .carrousel,
+    .projet-inverse .fiche-projet {
+        order: initial;
+    }
+
+    .carrousel {
+        height: 270px;
+    }
+
+    .carrousel::before {
+        inset: 10% 4%;
+    }
+
+    .images-carrousel {
+        width: 78%;
+        height: 82%;
+    }
+
+    .fleche-carrousel {
+        width: 36px;
+        height: 36px;
+        font-size: 27px;
+    }
+
+    .fleche-precedente {
+        left: 2px;
+    }
+
+    .fleche-suivante {
+        right: 2px;
+    }
+
+    .fiche-projet {
+        min-height: 190px;
+        padding: 25px;
+        border-radius: 25px;
+    }
+
+    .fiche-projet h3 {
+        font-size: 25px;
+    }
+
+    .fiche-projet p {
+        font-size: 15px;
+    }
+
+    /* Overlay sur mobile */
+
+    .overlay {
+        padding: 12px;
+    }
+
+    .fenetre-projet {
+        padding: 40px 22px 25px;
+        max-height: 88vh;
+    }
+
+    .fenetre-projet h2 {
+        font-size: 25px;
+    }
+
+    /* Vidéo sur mobile */
+
+    .overlay-teaser {
+        padding: 15px;
+    }
+
+    .contenu-teaser {
+        width: 100%;
+        padding: 35px 15px 20px;
+    }
+}

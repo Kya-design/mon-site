@@ -1,0 +1,340 @@
+
+/* =========================
+   1. BASE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 85px;
+}
+
+body.page-apropos {
+    background-color: #FFFFFF;
+    color: #4169A8;
+
+    --jaune: #F5D547;
+    --jaune-clair: #FFF6C9;
+    --bleu: #4169A8;
+    --rose: #D52B68;
+}
+
+/* =========================
+   2. HEADER IDENTIQUE
+========================= */
+
+.entete {
+    width: 100%;
+    padding: 45px 20px;
+    text-align: center;
+    background-color: #F5D547;
+}
+
+.logo-site {
+    margin-bottom: 50px;
+    font-size: 57px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.logo-site a {
+    color: #4169A8;
+    text-decoration: none;
+}
+
+.logo-site a:visited {
+    color: #4169A8;
+}
+
+.logo-site a:hover {
+    color: #D52B68;
+}
+
+/* =========================
+   3. NAVIGATION IDENTIQUE
+========================= */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+.navigation a {
+    color: #4169A8;
+    font-size: 20px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+    color: #D52B68;
+}
+
+/* =========================
+   4. PRÉSENTATION
+========================= */
+
+.presentation {
+    width: min(90%, 1270px);
+    margin: 24px auto 50px;
+}
+
+
+.presentation h2 {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    margin-bottom: 30px;
+    color: #4169A8;
+    font-size: 45px;
+    font-weight: 700;
+}
+
+.presentation h2::after {
+    content: "";
+    flex: 1;
+    height: 3px;
+    background-color: #4169A8;
+}
+
+
+.presentation-contenu {
+    display: grid;
+    grid-template-columns: minmax(260px, 388px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(40px, 8vw, 120px);
+}
+
+/* =========================
+   5. PHOTO
+========================= */
+
+.portrait-cadre {
+    width: 100%;
+    height: 400px;
+    padding: 0;
+    background-color: var(--jaune-clair);
+    border-bottom: 7px solid var(--jaune);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.portrait-cadre img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================
+   6. TEXTE
+========================= */
+
+.texte-presentation {
+    max-width: 760px;
+    font-size: clamp(17px, 1.65vw, 23px);
+    line-height: 1.28;
+}
+
+.texte-presentation p + p {
+    margin-top: 2px;
+}
+
+.texte-presentation .accroche {
+    color: #9A7600;
+    font-weight: 600;
+}
+
+.texte-presentation .signature {
+    margin-top: 8px;
+    color: #9A7600;
+    font-weight: 600;
+}
+
+
+/* FOOTER AVEC BORDURE ONDULÉE */
+
+.footer-fixe {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 9999;
+
+    width: 100%;
+    height: 100px;
+    padding: 25px 5% 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: transparent;
+}
+
+/* Forme jaune ondulée */
+
+.footer-forme {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: visible;
+}
+
+.footer-forme path {
+    fill: #F5D547;
+}
+
+/* Logo */
+
+.footer-identite {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #4169A8;
+}
+
+.footer-identite span {
+    color: #4169A8;
+    font-size: 18px;
+}
+
+/* Liens */
+
+.footer-fixe a,
+.footer-ville {
+    color: #4169A8;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.footer-fixe a:hover {
+    color: #D52B68;
+}
+
+/* Version mobile */
+
+@media screen and (max-width: 650px) {
+    .footer-fixe {
+        height: 105px;
+        padding: 25px 12px 10px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+        gap: 5px;
+    }
+
+    .footer-identite {
+        display: none;
+    }
+
+    .footer-fixe a,
+    .footer-ville {
+        font-size: 11px;
+        text-align: center;
+    }
+}
+/* =========================
+   8. TABLETTE
+========================= */
+
+@media screen and (max-width: 900px) {
+
+    .logo-site {
+        font-size: 42px;
+    }
+
+    .navigation {
+        gap: 25px;
+    }
+
+    .presentation-contenu {
+        grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+        gap: 36px;
+    }
+
+    .portrait-cadre {
+        padding: 16px;
+    }
+}
+
+/* =========================
+   9. MOBILE
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding-bottom: 75px;
+    }
+
+    .entete {
+        padding: 35px 14px;
+    }
+
+    .logo-site {
+        font-size: 36px;
+        margin-bottom: 25px;
+    }
+
+    .navigation {
+        gap: 15px;
+        padding: 0 15px;
+    }
+
+    .navigation a {
+        font-size: 15px;
+    }
+
+    .presentation {
+        width: 88%;
+        margin-top: 24px;
+    }
+
+    .presentation h2 {
+        margin-bottom: 24px;
+    }
+
+    .presentation-contenu {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .portrait-cadre {
+        width: min(100%, 330px);
+        margin: 0 auto;
+        padding: 16px;
+    }
+
+    .texte-presentation {
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+}
