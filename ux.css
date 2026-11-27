@@ -935,16 +935,16 @@ body {
         height: 9px;
     }
 
-    /* Footer */
+   /* Version mobile */
 
+@media screen and (max-width: 650px) {
     .footer-fixe {
         height: 105px;
-        min-height: 90px;
-        padding: 10px;
+        padding: 25px 12px 10px;
         display: grid;
         grid-template-columns: 1fr 1fr;
         justify-items: center;
-        gap: 8px;
+        gap: 5px;
     }
 
     .footer-identite {
@@ -952,12 +952,11 @@ body {
     }
 
     .footer-fixe a,
-    .footer-fixe .footer-ville {
+    .footer-ville {
         font-size: 11px;
         text-align: center;
     }
 }
-
 
 /* =========================
    PETITS ÉCRANS
