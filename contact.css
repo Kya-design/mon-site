@@ -1,5 +1,5 @@
 /* =========================
-   RÉGLAGES GÉNÉRAUX
+   1. BASE
 ========================= */
 
 * {
@@ -14,14 +14,15 @@ html {
 
 body {
     font-family: Arial, sans-serif;
-    background-color: white;
-    color: #4169A8;
-    padding-bottom: 135px;
+    min-height: 100vh;
+    padding-bottom: 85px;
+    background-color: #FFFFFF;
+    color: #111111;
 }
 
 
 /* =========================
-   HEADER
+   2. HEADER COMMUN
 ========================= */
 
 .entete {
@@ -38,15 +39,23 @@ body {
     line-height: 1.1;
 }
 
-.logo-site a,
-.logo-site a:visited {
+.logo-site a {
     color: #4169A8;
     text-decoration: none;
+}
+
+.logo-site a:visited {
+    color: #4169A8;
 }
 
 .logo-site a:hover {
     color: #D52B68;
 }
+
+
+/* =========================
+   3. NAVIGATION COMMUNE
+========================= */
 
 .navigation {
     display: flex;
@@ -70,601 +79,118 @@ body {
 
 
 /* =========================
-   CONTENU DE LA PAGE
+   4. PAGE CONTACT
 ========================= */
 
-.contenu-ux {
-    width: 100%;
-    max-width: 1250px;
-    margin: auto;
-    padding: 25px 5% 65px;
+.page-contact {
+    --bleu: #4169A8;
+    --bleu-clair: #E8EFF8;
+    --bleu-fonce: #294D82;
 }
 
-.titre-page {
+.contact {
+    width: 90%;
+    max-width: 1270px;
+    margin: 24px auto 50px;
+}
+
+
+.contact h2 {
     display: flex;
     align-items: center;
     gap: 40px;
     width: 100%;
-    color: #4169A8;
+    margin-bottom: 46px;
+    color: var(--bleu);
     font-size: 45px;
-    font-weight: 600;
-    margin-bottom: 70px;
+    font-weight: 700;
 }
 
-.titre-page::after {
+.contact h2::after {
     content: "";
     flex: 1;
     height: 3px;
-    background-color: #4169A8;
+    background-color: var(--bleu);
 }
 
 
-/* =========================
-   ORGANISATION DES PROJETS
-========================= */
 
-.projet-uiux {
-    display: flex;
-    justify-content: center;
+/* Organisation du contenu */
+
+.contact-contenu {
+    display: grid;
+    grid-template-columns: minmax(260px, 388px) minmax(0, 1fr);
     align-items: center;
-    gap: 70px;
-    margin-bottom: 120px;
-    scroll-margin-top: 25px;
-}
-
-.projet-inverse {
-    flex-direction: row;
+    gap: clamp(40px, 8vw, 120px);
 }
 
 
-/* =========================
-   CARROUSELS PRINCIPAUX
-========================= */
+/* Portrait */
 
-.carrousel-uiux {
-    position: relative;
-    width: 50%;
-    height: 430px;
-    flex-shrink: 0;
-    overflow: visible;
-    background: transparent;
-}
-
-.carrousel-uiux input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.zone-images {
-    position: relative;
+.contact-portrait {
     width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background-color: #F8CFE2;
-}
-
-.bulle-rose .zone-images {
-    border-radius: 38% 62% 54% 46% / 43% 43% 57% 57%;
-}
-
-.bulle-bleue .zone-images {
-    border-radius: 58% 42% 48% 52% / 48% 55% 45% 52%;
-    background-color: #4169A8;
-}
-
-.images-uiux {
-    display: flex;
-    width: 500%;
-    height: 100%;
-    transition: transform 0.5s ease;
-}
-
-.images-uiux img {
-    display: block;
-    width: 20%;
-    height: 100%;
-    flex-shrink: 0;
-    object-fit: cover;
-}
-
-
-/* Déplacement des images */
-
-#tk-uiux-1:checked ~ .zone-images .images-uiux,
-#bravo-uiux-1:checked ~ .zone-images .images-uiux {
-    transform: translateX(0);
-}
-
-#tk-uiux-2:checked ~ .zone-images .images-uiux,
-#bravo-uiux-2:checked ~ .zone-images .images-uiux {
-    transform: translateX(-20%);
-}
-
-#tk-uiux-3:checked ~ .zone-images .images-uiux,
-#bravo-uiux-3:checked ~ .zone-images .images-uiux {
-    transform: translateX(-40%);
-}
-
-#tk-uiux-4:checked ~ .zone-images .images-uiux,
-#bravo-uiux-4:checked ~ .zone-images .images-uiux {
-    transform: translateX(-60%);
-}
-
-#tk-uiux-5:checked ~ .zone-images .images-uiux,
-#bravo-uiux-5:checked ~ .zone-images .images-uiux {
-    transform: translateX(-80%);
-}
-
-
-/* =========================
-   FLÈCHES DES CARROUSELS
-========================= */
-
-.fleche-carrousel {
-    position: absolute;
-    top: 50%;
-    z-index: 5;
-    transform: translateY(-50%);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 44px;
-    height: 44px;
-    border: none;
-    border-radius: 50%;
-
-    background-color: white;
-    color: #4169A8;
-
-    font-size: 34px;
-    line-height: 1;
-    cursor: pointer;
-
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
-    transition: background-color 0.3s ease,
-                color 0.3s ease,
-                transform 0.3s ease;
-}
-
-.fleche-precedente {
-    left: 8px;
-}
-
-.fleche-suivante {
-    right: 8px;
-}
-
-.fleche-carrousel:hover {
-    background-color: #D52B68;
-    color: white;
-    transform: translateY(-50%) scale(1.1);
-}
-
-.fleche-carrousel:focus-visible {
-    outline: 3px solid #F5D547;
-    outline-offset: 3px;
-}
-
-
-/* =========================
-   NAVIGATION PAR POINTS
-========================= */
-
-.commandes-uiux {
-    display: flex;
-    justify-content: center;
-    margin-top: 25px;
-}
-
-.points-uiux {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-}
-
-.points-uiux label {
-    display: block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: #D7D7D7;
-    cursor: pointer;
-    transition: background-color 0.3s ease,
-                transform 0.3s ease;
-}
-
-.points-uiux label:hover {
-    transform: scale(1.3);
-}
-
-/* Points actifs Ti Kréol */
-
-#tk-uiux-1:checked ~ .commandes-uiux label[for="tk-uiux-1"],
-#tk-uiux-2:checked ~ .commandes-uiux label[for="tk-uiux-2"],
-#tk-uiux-3:checked ~ .commandes-uiux label[for="tk-uiux-3"],
-#tk-uiux-4:checked ~ .commandes-uiux label[for="tk-uiux-4"],
-#tk-uiux-5:checked ~ .commandes-uiux label[for="tk-uiux-5"] {
-    background-color: #D52B68;
-    transform: scale(1.3);
-}
-
-/* Points actifs Bravo l'Artiste */
-
-#bravo-uiux-1:checked ~ .commandes-uiux label[for="bravo-uiux-1"],
-#bravo-uiux-2:checked ~ .commandes-uiux label[for="bravo-uiux-2"],
-#bravo-uiux-3:checked ~ .commandes-uiux label[for="bravo-uiux-3"],
-#bravo-uiux-4:checked ~ .commandes-uiux label[for="bravo-uiux-4"],
-#bravo-uiux-5:checked ~ .commandes-uiux label[for="bravo-uiux-5"] {
-    background-color: #244477;
-    transform: scale(1.3);
-}
-
-
-/* =========================
-   DÉCORATIONS ORGANIQUES
-========================= */
-
-.carrousel-uiux::before,
-.carrousel-uiux::after {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.bulle-rose::before {
-    width: 18px;
-    height: 42px;
-    background-color: #F02D80;
-    border-radius: 50%;
-    top: -25px;
-    right: 18%;
-    transform: rotate(25deg);
-    box-shadow:
-        22px 15px 0 -3px #F02D80,
-        -16px 25px 0 -4px #F02D80;
-}
-
-.bulle-bleue::before {
-    width: 17px;
-    height: 40px;
-    background-color: #244477;
-    border-radius: 50%;
-    top: -20px;
-    left: 12%;
-    transform: rotate(-35deg);
-    box-shadow:
-        22px 14px 0 -3px #244477,
-        -15px 25px 0 -4px #244477;
-}
-
-
-/* =========================
-   BLOCS DE TEXTE
-========================= */
-
-.texte-uiux {
-    width: 50%;
-    padding: 45px 40px;
-    border-radius: 35px;
-}
-
-.texte-rose {
-    background-color: #F8DCE8;
-}
-
-.texte-bleu {
-    background-color: #E5EBFF;
-}
-
-.texte-uiux h3 {
-    font-size: 36px;
-    font-weight: 400;
-    margin-bottom: 18px;
-    text-decoration: underline;
-    text-underline-offset: 8px;
-}
-
-.texte-rose h3 {
-    color: #D52B68;
-}
-
-.texte-bleu h3 {
-    color: #4169A8;
-}
-
-.texte-uiux .sous-titre {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 20px;
-}
-
-.texte-uiux p {
-    font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 25px;
-}
-
-
-/* =========================
-   BOUTONS DES PROJETS
-========================= */
-
-.boutons-projet {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.boutons-projet .bouton-ux {
-    display: inline-block;
-    padding: 13px 25px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-size: 15px;
-    transition: background-color 0.3s ease,
-                color 0.3s ease;
-}
-
-.texte-rose .bouton-ux:not(.bouton-secondaire) {
-    background-color: #D52B68;
-    color: white;
-}
-
-.texte-bleu .bouton-ux:not(.bouton-secondaire) {
-    background-color: #4169A8;
-    color: white;
-}
-
-.texte-rose .bouton-secondaire {
-    background-color: transparent;
-    border: 2px solid #D52B68;
-    color: #D52B68;
-}
-
-.texte-bleu .bouton-secondaire {
-    background-color: transparent;
-    border: 2px solid #4169A8;
-    color: #4169A8;
-}
-
-.texte-rose .bouton-secondaire:hover {
-    background-color: #D52B68;
-    color: white;
-}
-
-.texte-bleu .bouton-secondaire:hover {
-    background-color: #4169A8;
-    color: white;
-}
-
-.boutons-projet a:visited {
-    text-decoration: none;
-}
-
-.boutons-projet .bouton-ux:not(.bouton-secondaire):hover {
-    background-color: black;
-    color: white;
-}
-
-.bouton-ux:focus-visible {
-    outline: 3px solid #F5D547;
-    outline-offset: 3px;
-}
-
-
-/* =========================
-   FENÊTRES POP-UP
-========================= */
-
-.overlay-uiux {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-
-    display: none;
-    justify-content: center;
-    align-items: center;
-
-    padding: 25px;
-    background-color: rgba(20, 30, 50, 0.8);
-}
-
-.overlay-uiux:target {
-    display: flex;
-}
-
-.fenetre-overlay {
-    position: relative;
-    width: 90%;
-    max-width: 850px;
-    max-height: 85vh;
-    overflow-y: auto;
-
-    padding: 45px;
-    border-radius: 25px;
-
-    background-color: white;
-    color: #4169A8;
-}
-
-.fenetre-overlay h3 {
-    font-size: 30px;
-    font-weight: 400;
-    margin-bottom: 25px;
-}
-
-.fenetre-overlay p {
-    font-size: 17px;
-    line-height: 1.7;
-    margin-top: 25px;
-}
-
-.fenetre-overlay video {
-    display: block;
-    width: 100%;
-    max-height: 65vh;
-    border-radius: 12px;
-    background-color: black;
-}
-
-.fermer-overlay {
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    z-index: 10;
-
-    color: #D52B68;
-    font-size: 35px;
-    text-decoration: none;
-}
-
-.fermer-overlay:hover {
-    color: #4169A8;
-}
-
-
-/* =========================
-   CARROUSELS DANS LES OVERLAYS
-========================= */
-
-.galerie-overlay {
-    position: relative;
-    width: 100%;
-    height: 350px;
-    overflow: hidden;
-    border-radius: 18px;
-    background-color: #F8DCE8;
-}
-
-.galerie-rose {
-    background-color: #F8DCE8;
-}
-
-.galerie-bleue {
-    background-color: #E5EBFF;
-}
-
-.images-overlay {
-    display: flex;
-    width: 400%;
-    height: 100%;
-    transition: transform 0.5s ease;
-}
-
-.images-overlay img {
-    display: block;
-    width: 25%;
-    height: 100%;
-    flex-shrink: 0;
-    object-fit: contain;
-    padding: 12px;
-}
-
-
-/* Flèches des overlays */
-
-.fleche-overlay {
-    position: absolute;
-    top: 50%;
-    z-index: 5;
-    transform: translateY(-50%);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 42px;
-    height: 42px;
-    border: none;
-    border-radius: 50%;
-
-    background-color: white;
-    color: #4169A8;
-
-    font-size: 32px;
-    line-height: 1;
-    cursor: pointer;
-
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
-    transition: background-color 0.3s ease,
-                color 0.3s ease,
-                transform 0.3s ease;
-}
-
-.fleche-overlay-precedente {
-    left: 12px;
-}
-
-.fleche-overlay-suivante {
-    right: 12px;
-}
-
-.fleche-overlay:hover {
-    background-color: #D52B68;
-    color: white;
-    transform: translateY(-50%) scale(1.1);
-}
-
-.galerie-bleue .fleche-overlay:hover {
-    background-color: #4169A8;
-}
-
-
-/* Points des overlays */
-
-.points-overlay {
-    position: absolute;
-    bottom: 15px;
-    left: 0;
-    z-index: 6;
-
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-
-    width: 100%;
-}
-
-.point-overlay {
-    width: 11px;
-    height: 11px;
+    aspect-ratio: 1 / 1;
     padding: 0;
-    border: none;
-    border-radius: 50%;
-
-    background-color: #D7D7D7;
-    cursor: pointer;
-
-    transition: transform 0.3s ease,
-                background-color 0.3s ease;
-}
-
-.galerie-rose .point-overlay.actif {
-    background-color: #D52B68;
-    transform: scale(1.3);
-}
-
-.galerie-bleue .point-overlay.actif {
     background-color: #4169A8;
-    transform: scale(1.3);
+    border-radius: 10px;
+    overflow: hidden;
 }
 
-.point-overlay:focus-visible,
-.fleche-overlay:focus-visible {
-    outline: 3px solid #F5D547;
-    outline-offset: 3px;
+.contact-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 
-/* =========================
-   FOOTER FIXE
-========================= */
+/* Coordonnées */
+
+.coordonnees {
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+}
+
+.contact-ligne {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    color: var(--bleu-fonce);
+    font-size: clamp(18px, 2.5vw, 32px);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-ligne:hover {
+    color: #D52B68;
+}
+
+
+/* Carrés bleus */
+
+.contact-icone {
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bleu);
+    border-radius: 10px;
+    color: white;
+    font-size: 36px;
+    transition: background-color 0.3s ease;
+}
+
+.contact-ligne:hover .contact-icone {
+    background-color: #D52B68;
+}
+
+
+
+/* FOOTER AVEC BORDURE ONDULÉE */
 
 .footer-fixe {
     position: fixed;
@@ -684,6 +210,8 @@ body {
     background: transparent;
 }
 
+/* Forme jaune ondulée */
+
 .footer-forme {
     position: absolute;
     top: 0;
@@ -697,6 +225,8 @@ body {
 .footer-forme path {
     fill: #F5D547;
 }
+
+/* Logo */
 
 .footer-identite {
     display: flex;
@@ -716,6 +246,8 @@ body {
     font-size: 18px;
 }
 
+/* Liens */
+
 .footer-fixe a,
 .footer-ville {
     color: #4169A8;
@@ -727,9 +259,31 @@ body {
     color: #D52B68;
 }
 
+/* Version mobile */
+
+@media screen and (max-width: 650px) {
+    .footer-fixe {
+        height: 105px;
+        padding: 25px 12px 10px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+        gap: 5px;
+    }
+
+    .footer-identite {
+        display: none;
+    }
+
+    .footer-fixe a,
+    .footer-ville {
+        font-size: 11px;
+        text-align: center;
+    }
+}
 
 /* =========================
-   TABLETTES
+   6. TABLETTE
 ========================= */
 
 @media screen and (max-width: 900px) {
@@ -742,50 +296,41 @@ body {
         gap: 25px;
     }
 
-    .titre-page {
-        font-size: 42px;
-        gap: 25px;
+    .contact-contenu {
+        grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+        gap: 36px;
     }
 
-    .projet-uiux {
+    .contact-portrait {
+        height: 430px;
+        padding: 16px;
+    }
+
+    .contact-ligne {
+        gap: 20px;
+        font-size: 20px;
+    }
+
+    .contact-icone {
+        width: 65px;
+        height: 65px;
+        font-size: 28px;
+    }
+
+    .coordonnees {
         gap: 35px;
-    }
-
-    .carrousel-uiux {
-        height: 350px;
-    }
-
-    .texte-uiux {
-        padding: 35px 28px;
-    }
-
-    .texte-uiux h3 {
-        font-size: 30px;
-    }
-
-    .texte-uiux p {
-        font-size: 16px;
-    }
-
-    .footer-fixe {
-        gap: 12px;
-    }
-
-    .footer-fixe a,
-    .footer-fixe .footer-ville {
-        font-size: 13px;
     }
 }
 
 
 /* =========================
-   MOBILES
+   7. MOBILE
 ========================= */
 
-@media screen and (max-width: 650px) {
+@media screen and (max-width: 600px) {
 
     body {
-        padding-bottom: 135px;
+        padding-bottom: 75px;
     }
 
     .entete {
@@ -806,188 +351,46 @@ body {
         font-size: 15px;
     }
 
-    .contenu-ux {
-        padding: 40px 6%;
+    .contact {
+        width: 88%;
+        margin-top: 24px;
     }
 
-    .titre-page {
+    .contact h2 {
         font-size: 32px;
-        gap: 15px;
-        margin-bottom: 55px;
+        margin-bottom: 24px;
     }
 
-    .titre-page::after {
-        height: 2px;
+    .contact-contenu {
+        grid-template-columns: 1fr;
+        gap: 35px;
     }
 
-    .projet-uiux,
-    .projet-inverse {
-        flex-direction: column;
-        gap: 55px;
-        margin-bottom: 85px;
+    .contact-portrait {
+        width: min(100%, 330px);
+        height: 420px;
+        margin: 0 auto;
+        padding: 16px;
     }
 
-    .carrousel-uiux {
-        width: 100%;
-        height: 300px;
+    .coordonnees {
+        gap: 25px;
     }
 
-    .texte-uiux {
-        width: 100%;
-        padding: 35px 30px;
+    .contact-ligne {
+        gap: 20px;
+        font-size: 17px;
     }
 
-    .texte-uiux h3 {
-        font-size: 29px;
+    .contact-icone {
+        width: 50px;
+        height: 50px;
+        font-size: 23px;
     }
 
-    .texte-uiux p {
-        font-size: 15px;
-    }
-
-    .boutons-projet {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .bouton-ux {
-        font-size: 14px;
-    }
-
-
-    /* Flèches des carrousels principaux */
-
-    .fleche-carrousel {
-        width: 36px;
-        height: 36px;
-        font-size: 28px;
-    }
-
-    .fleche-precedente {
-        left: 5px;
-    }
-
-    .fleche-suivante {
-        right: 5px;
-    }
-
-
-    /* Fenêtres pop-up */
-
-    .overlay-uiux {
-        padding: 12px;
-    }
-
-    .fenetre-overlay {
-        width: 100%;
-        max-height: 88vh;
-        padding: 40px 20px 25px;
-    }
-
-    .fenetre-overlay h3 {
-        font-size: 24px;
-        padding-right: 20px;
-    }
-
-    .fenetre-overlay p {
-        font-size: 15px;
-    }
-
-
-    /* Carrousels dans les overlays */
-
-    .galerie-overlay {
-        height: 250px;
-    }
-
-    .images-overlay img {
-        padding: 8px;
-    }
-
-    .fleche-overlay {
-        width: 34px;
-        height: 34px;
-        font-size: 26px;
-    }
-
-    .fleche-overlay-precedente {
-        left: 7px;
-    }
-
-    .fleche-overlay-suivante {
-        right: 7px;
-    }
-
-    .points-overlay {
-        bottom: 10px;
-    }
-
-    .point-overlay {
-        width: 9px;
-        height: 9px;
-    }
-
-
-    /* Footer mobile corrigé */
-
-    .footer-fixe {
-        height: 115px;
-        min-height: 115px;
-        padding: 25px 15px 12px;
-
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: repeat(2, 1fr);
-
-        justify-items: center;
-        align-items: center;
-
-        column-gap: 10px;
-        row-gap: 12px;
-    }
-
-    .footer-identite {
-        display: none;
-    }
-
-    .footer-fixe a,
-    .footer-fixe .footer-ville {
-        display: block;
-        width: 100%;
-        font-size: 11px;
-        line-height: 1.4;
-        text-align: center;
-        white-space: nowrap;
-    }
 }
 
 
-/* =========================
-   PETITS ÉCRANS
-========================= */
 
-@media screen and (max-width: 380px) {
-
-    .titre-page {
-        font-size: 27px;
-    }
-
-    .carrousel-uiux {
-        height: 250px;
-    }
-
-    .galerie-overlay {
-        height: 210px;
-    }
-
-    .texte-uiux {
-        padding: 28px 22px;
-    }
-
-    .footer-fixe a,
-    .footer-fixe .footer-ville {
-        font-size: 10px;
-    }
-}
 
 
