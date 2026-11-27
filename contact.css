@@ -366,12 +366,14 @@ body {
         gap: 35px;
     }
 
-    .contact-portrait {
-        width: min(100%, 330px);
-        height: 420px;
-        margin: 0 auto;
-        padding: 16px;
-    }
+    
+   .contact-portrait {
+       width: min(100%, 330px);
+       height: 420px;
+       margin: 0 auto;
+       padding: 0;
+   }
+
 
     .coordonnees {
         gap: 25px;
